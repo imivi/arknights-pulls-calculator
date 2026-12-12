@@ -93,7 +93,7 @@ export default function CloudSyncModal() {
                     </div>
 
                     <Dialog.Description className={s.description}>
-                        Sync your resources, pull plans, adjustments, and farming settings across devices using an anonymous passphrase—no account required.
+                        Sync your resources, pull plans, and other settings across devices using an anonymous passphrase. No account required.
                     </Dialog.Description>
 
                     {!configured && (
@@ -168,7 +168,7 @@ export default function CloudSyncModal() {
                                     </Button>
                                 </div>
                                 <p className={s.metaText}>
-                                    Keep this passphrase private—anyone with it can view or overwrite your synced calculator state.
+                                    Keep this passphrase private! Anyone with it can view or overwrite your settings.
                                 </p>
                             </div>
 

@@ -1,6 +1,6 @@
 import s from "./OrundumPerDay.module.scss"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Icon from "./Icon"
 import { useFarmingStore } from "../stores/useFarmingStore"
 
@@ -12,6 +12,10 @@ export default function OrundumPerDay() {
 
     // For debouncing
     const timeoutIdRef = useRef(0)
+
+    useEffect(() => {
+        setInputValue((prev) => (Number(prev) === orundumPerDay ? prev : orundumPerDay.toString()))
+    }, [orundumPerDay])
 
     function onInputChange(inputValueString: string) {
         setInputValue(inputValueString)

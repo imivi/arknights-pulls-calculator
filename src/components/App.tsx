@@ -6,7 +6,7 @@ import { useShowResourcesStore } from "../stores/useShowResourcesStore"
 import Footer from "./Footer"
 import Chart from "./Chart"
 import { downloadCsv } from "../utils/download-csv"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { FaChevronRight, FaChevronUp, FaDownload, FaInfoCircle } from "react-icons/fa"
 import Button from "./Button"
 import Icon from "./Icon"
@@ -22,6 +22,8 @@ import { useSpendOpStore } from "../stores/useSpendOpStore"
 import { useShowDailyResourceChangeStore } from "../stores/useShowDailyResourceChangeStore"
 import CertsPerDay from "./CertsPerDay"
 import OrundumPerDay from "./OrundumPerDay"
+import CloudSyncModal from "./CloudSyncModal"
+import { initCloudSync } from "../utils/cloudSync"
 
 
 
@@ -52,6 +54,10 @@ export default function App() {
     const { showDailyResourceChange, setShowDailyResourceChange } = useShowDailyResourceChangeStore()
 
     const [showChart, setShowChart] = useState(window.innerWidth > 600)
+
+    useEffect(() => {
+        initCloudSync()
+    }, [])
 
     const { dt_final_calendar, all_resources_gained_or_spent_by_day } = useMemo(() => runPipeline(userSettings, tables), [userSettings])
     const calendarRows = useMemo(() => dt_final_calendar.objects().map(row => addFreePulls(row as CalendarRow)), [dt_final_calendar])
@@ -94,6 +100,7 @@ export default function App() {
 
                     <OrundumPerDay />
                     <CertsPerDay />
+                    <CloudSyncModal />
 
                 </MessageBox>
 

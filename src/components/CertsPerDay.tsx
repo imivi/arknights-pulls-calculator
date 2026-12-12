@@ -1,6 +1,6 @@
 import s from "./CertsPerDay.module.scss"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useCertsPerDayStore } from "../stores/useCertsPerDayStore"
 import Icon from "./Icon"
 import { FaInfoCircle } from "react-icons/fa"
@@ -13,6 +13,10 @@ export default function CertsPerDay() {
 
     // For debouncing
     const timeoutIdRef = useRef(0)
+
+    useEffect(() => {
+        setInputValue((prev) => (Number(prev) === certsPerDay ? prev : certsPerDay.toString()))
+    }, [certsPerDay])
 
     function onInputChange(inputValue: string) {
         setInputValue(inputValue)

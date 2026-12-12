@@ -4,7 +4,7 @@ import { Tooltip } from "react-tooltip"
 import Icon from "./Icon"
 import { useStartingResourcesStore } from "../stores/useStartingResourcesStore"
 import { useStartingResources } from "../hooks/useStartingResources"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { BasicResources, Resource } from "../types"
 import { useCertsPerDayStore } from "../stores/useCertsPerDayStore"
 
@@ -27,6 +27,26 @@ export default function StartingResources() {
     })
 
     const timeoutIdRef = useRef(0)
+
+    useEffect(() => {
+        setInputValues((prev) => {
+            const nextCerts = startingResources?.certs || 0
+            if (
+                Number(prev.orundum) === startingResources.orundum &&
+                Number(prev.tickets) === startingResources.tickets &&
+                Number(prev.op) === startingResources.op &&
+                Number(prev.certs) === nextCerts
+            ) {
+                return prev
+            }
+            return {
+                orundum: Number(prev.orundum) === startingResources.orundum ? prev.orundum : startingResources.orundum.toString(),
+                tickets: Number(prev.tickets) === startingResources.tickets ? prev.tickets : startingResources.tickets.toString(),
+                op: Number(prev.op) === startingResources.op ? prev.op : startingResources.op.toString(),
+                certs: Number(prev.certs) === nextCerts ? prev.certs : nextCerts.toString(),
+            }
+        })
+    }, [startingResources])
 
     // Immediately update displayed input values,
     // then wait some time before updating the global store values

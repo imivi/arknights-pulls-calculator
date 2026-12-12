@@ -1,0 +1,14 @@
+services:
+  sync-server:
+    build: .
+    container_name: arknights-sync-server
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SYNC_PORT:-3001}:3000"
+    volumes:
+      - ./data:/data
+    environment:
+      PORT: 3000
+      DB_PATH: /data/sync.db
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://imivi.github.io}
+      VAULT_TTL_DAYS: ${VAULT_TTL_DAYS:-365}

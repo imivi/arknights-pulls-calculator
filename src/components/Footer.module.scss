@@ -61,8 +61,52 @@
         margin: 10px;
     }
 
-    img {
-        width: 30px;
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .actionBtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.15rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background-color: rgba(0, 0, 0, 0.04);
+        color: inherit;
+        font-size: 0.88rem;
+        line-height: 1;
+        text-decoration: none;
+        box-sizing: border-box;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        img {
+            width: 20px;
+            height: 20px;
+            display: block;
+        }
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 0, 0, 0.14);
+        }
+    }
+
+    &[data-dark=true] .actionBtn {
+        color: inherit;
+        background-color: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.1);
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
     }
 
     &::after {

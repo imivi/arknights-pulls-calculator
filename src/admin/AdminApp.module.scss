@@ -1,0 +1,245 @@
+@use "../styles/colors.scss";
+
+.Page {
+    min-height: 100vh;
+    background-color: colors.$window-bg-light;
+    color: colors.$window-text-light;
+    padding: 1.5rem;
+    box-sizing: border-box;
+
+    &[data-dark="true"] {
+        background-color: colors.$window-bg-dark;
+        color: colors.$window-text-dark;
+    }
+}
+
+.Container {
+    max-width: 1050px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.LoginCard {
+    max-width: 400px;
+    margin: 4rem auto;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: colors.$table-header-bg-light;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    display: grid;
+    gap: 0.9rem;
+
+    [data-dark="true"] & {
+        background-color: colors.$table-header-bg-dark;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+}
+
+.srOnly {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.TopBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+
+    h1 {
+        margin: 0;
+        font-size: 1.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+
+.Actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.BtnInner {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.ErrorBox {
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: rgba(210, 50, 50, 0.15);
+    border: 1px solid rgba(210, 50, 50, 0.4);
+}
+
+.Layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1rem;
+    align-items: start;
+
+    @media screen and (max-width: 780px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ListPane {
+    display: grid;
+    gap: 0.5rem;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.TicketRow {
+    text-align: left;
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background-color: rgba(128, 128, 128, 0.08);
+    color: inherit;
+    cursor: pointer;
+    display: grid;
+    gap: 0.3rem;
+    font: inherit;
+
+    &:hover {
+        background-color: rgba(128, 128, 128, 0.15);
+    }
+
+    &[data-selected="true"] {
+        border-color: #4090dc;
+        background-color: rgba(64, 144, 220, 0.15);
+    }
+}
+
+.TicketHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+}
+
+.NeedsReplyBadge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background-color: rgba(230, 170, 40, 0.25);
+    color: #9e6b00;
+
+    [data-dark="true"] & {
+        color: #ffd470;
+    }
+}
+
+.Preview {
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.DetailPane {
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: colors.$table-header-bg-light;
+    border: 1px solid rgba(128, 128, 128, 0.25);
+    display: grid;
+    gap: 0.9rem;
+
+    [data-dark="true"] & {
+        background-color: colors.$table-header-bg-dark;
+    }
+}
+
+.DetailHeader {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.Messages {
+    display: grid;
+    gap: 0.6rem;
+    max-height: 50vh;
+    overflow-y: auto;
+}
+
+.Bubble {
+    padding: 0.65rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+
+    &[data-author="user"] {
+        background-color: rgba(64, 144, 220, 0.15);
+        border: 1px solid rgba(64, 144, 220, 0.3);
+    }
+
+    &[data-author="admin"] {
+        background-color: rgba(233, 181, 70, 0.18);
+        border: 1px solid rgba(233, 181, 70, 0.4);
+    }
+}
+
+.BubbleHeader {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    opacity: 0.75;
+    margin-bottom: 0.25rem;
+}
+
+.Input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.55rem 0.7rem;
+    border-radius: 5px;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #111;
+    font: inherit;
+    font-size: 0.92rem;
+
+    [data-dark="true"] & {
+        background-color: #2b2b2b;
+        color: #f0f0f0;
+        border-color: #666;
+    }
+}
+
+.Textarea {
+    composes: Input;
+    min-height: 90px;
+    resize: vertical;
+}
+
+.Empty {
+    opacity: 0.7;
+    font-size: 0.92rem;
+    padding: 1rem 0;
+}

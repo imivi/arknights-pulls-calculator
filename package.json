@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "test": "vitest",
     "preview": "vite preview",
-    "sync-server": "PORT=3001 DB_PATH=./sync-server/data/sync.db ALLOWED_ORIGINS=http://localhost:5173,https://imivi.github.io node sync-server/server.mjs"
+    "sync-server": "node --env-file-if-exists=sync-server/.env sync-server/server.mjs"
   },
   "dependencies": {
     "arquero": "^8.0.3",

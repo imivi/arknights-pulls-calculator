@@ -3,6 +3,7 @@ import { useCertsPerDayStore } from "../stores/useCertsPerDayStore"
 import { useClearedRerunsStore } from "../stores/useClearedRerunsStore"
 import { useDayClearedStore } from "../stores/useDayClearedStore"
 import { useFarmingStore } from "../stores/useFarmingStore"
+import { useFeedbackStore } from "../stores/useFeedbackStore"
 import { useResourceAdjustmentsStore } from "../stores/useResourceAdjustmentsStore"
 import { useSpendablePullsStore } from "../stores/useSpendablePullsStore"
 import { useSpendOpStore } from "../stores/useSpendOpStore"
@@ -45,6 +46,7 @@ const syncPayloadSchema = z.object({
     orundumPerDay: z.number().optional(),
     everyday: z.boolean().optional(),
     spendOp: z.boolean().optional(),
+    feedbackSecret: z.string().nullable().optional(),
 })
 
 let syncTimeout: ReturnType<typeof setTimeout> | undefined
@@ -67,6 +69,7 @@ export function serializeAllStores(): string {
     const { certsPerDay } = useCertsPerDayStore.getState()
     const { orundumPerDay, everyday } = useFarmingStore.getState()
     const { spendOp } = useSpendOpStore.getState()
+    const { feedbackSecret } = useFeedbackStore.getState()
 
     return JSON.stringify({
         version: 1,
@@ -80,6 +83,7 @@ export function serializeAllStores(): string {
         orundumPerDay,
         everyday,
         spendOp,
+        feedbackSecret,
     })
 }
 
@@ -117,6 +121,9 @@ export function applyRemoteState(rawJson: string): void {
         }
         if (parsed.spendOp !== undefined) {
             useSpendOpStore.setState({ spendOp: parsed.spendOp })
+        }
+        if (typeof parsed.feedbackSecret === "string" && parsed.feedbackSecret.length > 0) {
+            useFeedbackStore.setState({ feedbackSecret: parsed.feedbackSecret })
         }
     } finally {
         isApplyingRemote = false
@@ -227,6 +234,11 @@ export function initCloudSync(): void {
     useCertsPerDayStore.subscribe(schedulePush)
     useFarmingStore.subscribe(schedulePush)
     useSpendOpStore.subscribe(schedulePush)
+    useFeedbackStore.subscribe((state, prev) => {
+        if (state.feedbackSecret !== prev.feedbackSecret) {
+            schedulePush()
+        }
+    })
 
     const hash = window.location.hash
     if (hash.startsWith(HASH_PREFIX)) {

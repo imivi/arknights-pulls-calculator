@@ -44,6 +44,7 @@ import { useClearedRerunsStore } from "../stores/useClearedRerunsStore"
 import { useDarkModeStore } from "../stores/useDarkModeStore"
 import { useDayClearedStore } from "../stores/useDayClearedStore"
 import { useFarmingStore } from "../stores/useFarmingStore"
+import { useFeedbackStore } from "../stores/useFeedbackStore"
 import { useResourceAdjustmentsStore } from "../stores/useResourceAdjustmentsStore"
 import { useShowDailyResourceChangeStore } from "../stores/useShowDailyResourceChangeStore"
 import { useShowResourcesStore } from "../stores/useShowResourcesStore"
@@ -95,6 +96,7 @@ describe("cloudSync store serialization and hydration", () => {
         useCertsPerDayStore.setState({ certsPerDay: 1.5 })
         useFarmingStore.setState({ orundumPerDay: 0, everyday: false })
         useSpendOpStore.setState({ spendOp: true })
+        useFeedbackStore.setState({ feedbackSecret: null, lastSeenByTicket: {} })
 
         useDarkModeStore.setState({ darkMode: true })
         useShowResourcesStore.setState({ showResources: false })
@@ -163,6 +165,7 @@ describe("cloudSync store serialization and hydration", () => {
             orundumPerDay: 100,
             everyday: true,
             spendOp: false,
+            feedbackSecret: null,
         })
     })
 

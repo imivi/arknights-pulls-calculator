@@ -1,6 +1,7 @@
 import s from "./Footer.module.scss"
 
 import { useDarkModeStore } from "../stores/useDarkModeStore"
+import FeedbackModal from "./FeedbackModal"
 
 
 type Props = {}
@@ -32,12 +33,21 @@ export default function Footer({ }: Props) {
                 </ul>
             </div>
 
-            <p>Feedback / suggestions? <a href="https://docs.google.com/forms/d/1OHmmz5OlnV6blkSeJUH_vLMn4XTCXbP3B1wlPHMFgVo/viewform" target="_blank" rel="noreferrer">Use this form</a> or open an issue on GitHub</p>
-
-            <p>
-                <img src={import.meta.env.VITE_ASSETS_BASE_URL + "icons/closure_octocat.svg"} alt="github logo" />
-                <a href="https://github.com/imivi/arknights-pulls-calculator" target="_blank" rel="noreferrer">&nbsp;source</a>
-            </p>
+            <div className={s.actions}>
+                <FeedbackModal />
+                <a
+                    className={s.actionBtn}
+                    href="https://github.com/imivi/arknights-pulls-calculator"
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    <img
+                        src={import.meta.env.VITE_ASSETS_BASE_URL + "icons/closure_octocat.svg"}
+                        alt=""
+                    />
+                    <span>GitHub</span>
+                </a>
+            </div>
 
             <fieldset className={s.darkmode_toggle}>
 

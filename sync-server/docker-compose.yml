@@ -12,3 +12,5 @@ services:
       DB_PATH: /data/sync.db
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://imivi.github.io}
       VAULT_TTL_DAYS: ${VAULT_TTL_DAYS:-365}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      FEEDBACK_WEBHOOK_URL: ${FEEDBACK_WEBHOOK_URL:-}

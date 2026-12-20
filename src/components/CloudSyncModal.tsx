@@ -93,7 +93,7 @@ export default function CloudSyncModal() {
                     </div>
 
                     <Dialog.Description className={s.description}>
-                        Sync your resources, pull plans, and other settings across devices using an anonymous passphrase. No account required.
+                        Keep your resources, pull plans, and settings synced across devices. No account needed.
                     </Dialog.Description>
 
                     {!configured && (
@@ -111,6 +111,7 @@ export default function CloudSyncModal() {
                     {!syncCode ? (
                         <>
                             <div className={s.section}>
+                                <strong>New to Cloud Sync?</strong>
                                 <Button
                                     type="button"
                                     disabled={!configured || isSyncing}
@@ -121,12 +122,15 @@ export default function CloudSyncModal() {
                                         <span>{isSyncing ? "Enabling..." : "Enable Cloud Sync"}</span>
                                     </span>
                                 </Button>
+                                <p className={s.metaText}>
+                                    Saves this device's data and generates a secret passphrase you can enter on other devices.
+                                </p>
                             </div>
 
-                            <hr className={s.divider} />
+                            <div className={s.dividerWithText}>or</div>
 
                             <form className={s.section} onSubmit={handleLinkSubmit}>
-                                <strong>Link existing device</strong>
+                                <strong>Already have a passphrase?</strong>
                                 <div className={s.formRow}>
                                     <input
                                         type="text"
@@ -144,7 +148,7 @@ export default function CloudSyncModal() {
                                     </Button>
                                 </div>
                                 <p className={s.metaText}>
-                                    Linking a passphrase downloads its cloud data and overwrites settings on this device.
+                                    Downloads your synced data and replaces settings on this device.
                                 </p>
                             </form>
                         </>
@@ -168,7 +172,10 @@ export default function CloudSyncModal() {
                                     </Button>
                                 </div>
                                 <p className={s.metaText}>
-                                    Keep this passphrase private! Anyone with it can view or overwrite your settings.
+                                    To link another device, open the sync link there or paste this passphrase into Cloud Sync.
+                                </p>
+                                <p className={s.metaText}>
+                                    Keep it private: anyone with this passphrase or link can view or overwrite your settings.
                                 </p>
                             </div>
 
